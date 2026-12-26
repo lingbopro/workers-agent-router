@@ -7,6 +7,14 @@
 	"name": "workers-agent-router",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-17",
+	"rules": [
+		{
+			// 让 src/index.ts 通过 `import ... from "../config.yaml?raw"` 读取 YAML 文本。
+			"type": "Text",
+			"globs": ["**/*.yaml", "**/*.yaml?raw"],
+			"fallthrough": true
+		}
+	],
 	"observability": {
 		"enabled": true
 	},

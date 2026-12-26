@@ -1,0 +1,35 @@
+# 模型路由配置（YAML）。
+# 客户端请求时使用的模型名格式为 "提供商/模型"，例如 "deepseek/deepseek-chat"。
+# 修改本文件后需要重启 pnpm dev；部署时也需要重新部署才能生效。
+
+providers:
+  deepseek:
+    # API 基址，不包含 /chat/completions；需要版本路径时请自行加上，例如 /v1。
+    baseUrl: https://api.deepseek.com/v1
+    # API Key 从 Worker 环境变量读取，不要把真实密钥写进本文件。
+    apiKeyEnv: DEEPSEEK_API_KEY
+    models:
+      # 不配置 upstream 时，上游模型名与这里的键相同。
+      deepseek-chat:
+      deepseek-reasoner:
+
+  openrouter:
+    baseUrl: https://openrouter.ai/api/v1
+    apiKeyEnv: OPENROUTER_API_KEY
+    headers:
+      # OpenRouter 可选的应用标识请求头。
+      HTTP-Referer: https://example.com
+      X-Title: workers-agent-router
+    models:
+      # 对外模型名 "openrouter/deepseek-chat" 会改写为上游的 "deepseek/deepseek-chat"。
+      deepseek-chat:
+        upstream: deepseek/deepseek-chat
+      # 也可以直接暴露带斜杠的上游模型名：
+      # qwen/qwen3-coder:
+      #   upstream: qwen/qwen3-coder
+
+  openai:
+    baseUrl: https://api.openai.com/v1
+    apiKeyEnv: OPENAI_API_KEY
+    models:
+      gpt-4o-mini:
